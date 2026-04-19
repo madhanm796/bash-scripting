@@ -27,13 +27,13 @@ information () {
 check_option () {
     local option=$1;
     
-    if [[ $option -eq 1 ]]; then
-        deposit
-    elif [[ $option -eq 2 ]]; then
-        withdraw
-    elif [[ $option -eq 3 ]]; then
-        check_bal
-    fi
+    case $option in
+	    1) deposit;;
+	    2) withdraw;;
+	    3) check_bal;;
+	    0) exit 0;;
+	    *) echo "Invalid option entered!";;
+    esac
 
     return 0;
 }
