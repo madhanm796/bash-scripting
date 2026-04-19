@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+
+avail_bal=0;
+read -p "Enter your name :" username;
+
+welcome () {
+
+    local username=$1;
+    printf "Welcome back, %s.\n" $username;
+    return 0;
+
+}
+
+information () {
+
+    local prompt="\nWELCOME TO BANK APP :: \n
+        \t1. DEPOSIT \n
+        \t2. WITHDRAW \n
+        \t3. CHECK BALANCE \n
+        \t0. EXIT \n
+    ";
+    echo -e $prompt;
+    # printf "$prompt";
+
+}
+
+check_option () {
+    local option=$1;
+    
+    if [[ $option -eq 1 ]]; then
+        deposit
+    elif [[ $option -eq 2 ]]; then
+        withdraw
+    elif [[ $option -eq 3 ]]; then
+        check_bal
+    fi
+
+    return 0;
+}
+
+deposit() {
+    local amount;
+    read -p "Enter the amount:" amount;
+    # avail_bal=$((avail_bal+amount));
+
+    # avail_bal=$((avail_bal += amount));
+    ((avail_bal += amount));
+    
+    echo "Successfully deposited amount of $amount";
+};
+withdraw() {
+    local withdraw_amount;
+    read -p "Enter the amount: " withdraw_amount;
+
+    if [[ $withdraw_amount -le $avail_bal ]]; then
+        avail_bal=$((avail_bal - withdraw_amount));
+        echo "$withdraw_amount is withdrawn";
+    else
+        echo "Insufficient balance, please enter a low amount";
+    fi
+};
+check_bal() {
+    echo "Available Balance is : $avail_bal.";
+};
+
+option=-1;
+
+if [[ -n $username ]]; then
+    welcome $username;
+    while [[ $option != 0 ]]; do
+        information
+
+        read -p "Choose an option: " option;
+
+        check_option $option;
+
+    done;
+
+else
+    echo "Username is not supplied";
+    exit 1
+fi

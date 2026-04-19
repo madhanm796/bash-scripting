@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+# C-STYLE FOR-LOOP
+
+max=10;
+for ((i = 0; i < max; i++)); do
+	echo "Hello, $i";
+done;
+
+result=0;
+for i in {0..10}; do
+	result=$((i+result));
+done;
+
+echo "Result: $result";
